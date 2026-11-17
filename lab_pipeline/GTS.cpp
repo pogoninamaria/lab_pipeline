@@ -41,7 +41,7 @@ set<int> select_ids(const set<int>& found)
 {
     cout << "1 - All found, 2 - Specific IDs: ";
     if (GetCorrectNumber(1, 2) == 1)
-        return set<int>(found.begin(), found.end());//
+        return found;//
     set<int> chosen;
     cout << "Enter ID (0 to finish):\n";
     while (true)
@@ -50,7 +50,8 @@ set<int> select_ids(const set<int>& found)
         int id = GetCorrectNumber(0, 100000);
         if (id == 0)
             break;
-        if (find(found.begin(), found.end(), id) != found.end()) {
+        if (found.contains(id))
+        {
             chosen.insert(id);
         }
         else
@@ -255,21 +256,26 @@ void GTS::linkCS() {
 void GTS::deleteCS(int id)
 {
     bool has_links = false;
-    for (const auto& link : links) {
-        if (link.cs_in == id || link.cs_out == id) {
+    for (const auto& link : links)
+    {
+        if (link.cs_in == id || link.cs_out == id)
+        {
             has_links = true;
             break;
         }
     }
-    if (has_links) {
+    if (has_links)
+    {
         cout << "CS is in link. Do you want to disconnect it and delete? (1 - yes, 0 - no): ";
         if (GetCorrectNumber(0, 1) == 0) {
             cout << "Deletion cancelled.\n";
             return;
         }
     }
-    for (int i = 0; i < links.size(); i++) {
-        if (links[i].cs_in == id || links[i].cs_out == id) {
+    for (int i = 0; i < links.size(); i++)
+    {
+        if (links[i].cs_in == id || links[i].cs_out == id)
+        {
             pipes[links[i].pipe_id].disconnect();
             links.erase(links.begin() + i);
             i--;
@@ -380,9 +386,11 @@ void GTS::SaveAll(const std::string& filename) const
     std::ofstream fout(filename);
     if (!fout) { std::cout << "Error opening file.\n"; return; }
     fout << pipes.size() << '\n';
-    for (const auto& [id, p] : pipes) p.save(fout);
+    for (const auto& [id, p] : pipes)
+        p.save(fout);
     fout << css.size() << '\n';
-    for (const auto& [id, c] : css) c.save(fout);
+    for (const auto& [id, c] : css)
+        c.save(fout);
     fout << links.size() << '\n';
     for (const auto& link : links)
     {

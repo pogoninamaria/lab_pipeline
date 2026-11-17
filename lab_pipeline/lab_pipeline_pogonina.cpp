@@ -30,9 +30,7 @@ int main()
     ofstream logfile("log_" + time + ".txt");
     if (logfile)
         cerr_out.redirect(logfile);
-
     GTS gts;
-
     while(1)
     {
         PrintMenu();
