@@ -27,6 +27,9 @@
     <ClCompile Include="GTS.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="bellman_ford.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Pipe.h">
@@ -39,6 +42,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="GTS.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="shortest_path.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

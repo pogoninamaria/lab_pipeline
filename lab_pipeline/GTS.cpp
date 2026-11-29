@@ -4,7 +4,7 @@
 #include <set>
 #include <map>
 #include <algorithm>
-
+#include "shortest_path.h"
 using namespace std;
 
 bool filter_pipe_name(const Pipe& p, string x)
@@ -41,7 +41,7 @@ set<int> select_ids(const set<int>& found)
 {
     cout << "1 - All found, 2 - Specific IDs: ";
     if (GetCorrectNumber(1, 2) == 1)
-        return found;//
+        return found;
     set<int> chosen;
     cout << "Enter ID (0 to finish):\n";
     while (true)
@@ -428,4 +428,48 @@ void GTS::LoadAll(const std::string& filename)
         links.push_back(link);
     }
     std::cout << "All objects loaded.\n";
+}
+void GTS::findShortestPath()
+{
+    if (css.empty())
+    {
+        cout << "No CS available.\n";
+        return;
+    }
+    cout << "Enter start CS id: ";
+    int start_id = GetCorrectNumber(1, 10000);
+    cout << "Enter end CS id: ";
+    int end_id = GetCorrectNumber(1, 10000);
+    if (css.find(start_id) == css.end() || css.find(end_id) == css.end())
+    {
+        cout << "Error: CS not found.\n";
+        return;
+    }
+    unordered_map<int, int> id_to_idx;
+    int n = 0;
+    for (const auto& [id, cs] : css)
+    {
+        id_to_idx[id] = n++;
+    }
+    vector<tuple<int, int, int>> edges;
+    for (const auto& link : links) {
+        int u = id_to_idx[link.cs_in];
+        int v = id_to_idx[link.cs_out];
+
+        int weight = pipes[link.pipe_id].get_weight();
+        edges.push_back({ u, v, weight });
+    }
+
+    int start_idx = id_to_idx[start_id];
+    int end_idx = id_to_idx[end_id];
+
+    vector<long long> distances = shortestPaths(n, edges, start_idx);
+
+    if (distances[end_idx] >= INF) {
+        cout << "No path found.\n";
+    }
+    else {
+        double real_dist = distances[end_idx] / 100.0;
+        cout << "Shortest path is " << real_dist << " km.\n";
+    }
 }

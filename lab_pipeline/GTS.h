@@ -34,5 +34,6 @@ public:
     void disconnectLink();
     void SaveAll(const std::string& filename) const;
     void LoadAll(const std::string& filename);
+    void findShortestPath();
 };
 

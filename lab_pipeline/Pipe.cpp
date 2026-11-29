@@ -54,3 +54,25 @@ void Pipe::load(std::istream& file)
         NextPipeID = id + 1;
     }
 }
+int Pipe::get_capacity() const
+{
+    if (!isWorking)
+    {
+        return 0;
+    }
+    double D = d / 1000.0;
+    if (l <= 0.0)
+    {
+        return 0;
+    }
+    double result = std::sqrt(std::pow(D, 5) / l);
+    return static_cast<int>(result * 1000);
+}
+int Pipe::get_weight() const
+{
+    if (!isWorking)
+    {
+        return INFINITY;
+    }
+    return static_cast<int>(l * 100);
+}

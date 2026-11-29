@@ -20,6 +20,7 @@ void PrintMenu()
         << "8. Link CS" << endl
         << "9. Disconnect Link" << endl
         << "10. Topological Sort" << endl
+        << "11. Find Shortest Path" << endl
         << "0. Exit" << endl
         << "Choose action: ";
 }
@@ -34,7 +35,7 @@ int main()
     while(1)
     {
         PrintMenu();
-        switch (GetCorrectNumber(0, 10))
+        switch (GetCorrectNumber(0, 11))
         {
         case 1:
         {
@@ -95,6 +96,11 @@ int main()
         {
             gts.topologicalSort();
             break;
+        }
+        case 11:
+        { 
+            gts.findShortestPath();
+            break; 
         }
         case 0:
         {

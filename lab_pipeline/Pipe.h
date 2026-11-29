@@ -11,13 +11,15 @@ class Pipe
     bool isWorking;
     static int NextPipeID;
     bool isConnected;
+
 public:
     Pipe();
     Pipe(int d, int l, const std::string& n, bool isWorking);
 
     static int get_next_id() { return NextPipeID; }
     static void reset_id() { NextPipeID = 1;}
-
+    int get_capacity() const;
+    int get_weight() const;
     int get_id() const { return id; }
     int get_diameter() const { return d; }
     double get_length() const { return l; }
