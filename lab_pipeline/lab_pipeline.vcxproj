@@ -148,7 +148,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CS.h" />
+    <ClInclude Include="Graph.h" />
     <ClInclude Include="GTS.h" />
+    <ClInclude Include="Maxflow.h" />
     <ClInclude Include="Pipe.h" />
     <ClInclude Include="shortest_path.h" />
     <ClInclude Include="utils.h" />

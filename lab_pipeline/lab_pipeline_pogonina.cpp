@@ -21,6 +21,7 @@ void PrintMenu()
         << "9. Disconnect Link" << endl
         << "10. Topological Sort" << endl
         << "11. Find Shortest Path" << endl
+        << "12. Find Max Flow" << endl
         << "0. Exit" << endl
         << "Choose action: ";
 }
@@ -35,7 +36,7 @@ int main()
     while(1)
     {
         PrintMenu();
-        switch (GetCorrectNumber(0, 11))
+        switch (GetCorrectNumber(0, 12))
         {
         case 1:
         {
@@ -101,6 +102,11 @@ int main()
         { 
             gts.findShortestPath();
             break; 
+        }
+        case 12:
+        {
+            gts.findMaxFlow();
+            break;
         }
         case 0:
         {

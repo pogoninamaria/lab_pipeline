@@ -5,6 +5,7 @@
 #include <map>
 #include <algorithm>
 #include "shortest_path.h"
+#include "Maxflow.h"
 using namespace std;
 
 bool filter_pipe_name(const Pipe& p, string x)
@@ -442,7 +443,7 @@ void GTS::findShortestPath()
     int end_id = GetCorrectNumber(1, 10000);
     if (css.find(start_id) == css.end() || css.find(end_id) == css.end())
     {
-        cout << "Error: CS not found.\n";
+        cout << "CS not found.\n";
         return;
     }
     unordered_map<int, int> id_to_idx;
@@ -455,7 +456,6 @@ void GTS::findShortestPath()
     for (const auto& link : links) {
         int u = id_to_idx[link.cs_in];
         int v = id_to_idx[link.cs_out];
-
         int weight = pipes[link.pipe_id].get_weight();
         edges.push_back({ u, v, weight });
     }
@@ -472,4 +472,48 @@ void GTS::findShortestPath()
         double real_dist = distances[end_idx] / 100.0;
         cout << "Shortest path is " << real_dist << " km.\n";
     }
+}
+void GTS::findMaxFlow()
+{
+    if (css.empty())
+    {
+        cout << "No CS available.\n";
+        return;
+    }
+    cout << "Enter source CS id: ";
+    int src_id = GetCorrectNumber(1, 10000);
+    cout << "Enter sink CS id: ";
+    int sink_id = GetCorrectNumber(1, 10000);
+
+    if (css.find(src_id) == css.end() || css.find(sink_id) == css.end())
+    {
+        cout << "CS not found.\n";
+        return;
+    }
+    if (src_id == sink_id)
+    {
+        cout << "Source and sink must be different.\n";
+        return;
+    }
+
+    unordered_map<int, int> id_to_idx;
+    int n = 0;
+    for (const auto& [id, cs] : css)
+    {
+        id_to_idx[id] = n++;
+    }
+    Graph g;
+    g.n = n;
+
+    for (const auto& link : links) {
+        int u = id_to_idx[link.cs_in];
+        int v = id_to_idx[link.cs_out];
+
+        long long cap = pipes[link.pipe_id].get_capacity();
+
+        g.edges.push_back({ u, v, cap });
+    }
+    long long max_flow = participant_2(g, id_to_idx[src_id], id_to_idx[sink_id]);
+
+    cout << "Max flow is " << (max_flow / 1000.0) << "\n";
 }
