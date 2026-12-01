@@ -72,7 +72,7 @@ int Pipe::get_weight() const
 {
     if (!isWorking)
     {
-        return INFINITY;
+        return 100000000;
     }
     return static_cast<int>(l * 100);
 }

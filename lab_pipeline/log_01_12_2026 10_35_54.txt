@@ -1,0 +1,15 @@
+7
+file5.txt
+pipe1
+pipe2
+pipe3
+pipe4
+pipe5
+cs1
+cs2
+cs3
+cs4
+cs5
+4
+2
+1
